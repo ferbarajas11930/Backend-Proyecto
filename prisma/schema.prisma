@@ -18,6 +18,21 @@ enum UserRole {
   WORKER
 }
 
+enum FormaPago {
+  EFECTIVO
+  TARJETA
+  TRANSFERENCIA
+}
+
+enum UnidadMedida {
+  LITROS
+  MILILITROS
+  KILOGRAMOS
+  GRAMOS
+  PIEZAS
+  SACOS
+}
+
 model User {
   id        String   @id @default(uuid())
   name      String
@@ -27,4 +42,77 @@ model User {
   available Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Inventario {
+  id         String   @id @default(uuid())
+  producto   Producto @relation(fields: [productoId], references: [id])
+  productoId String
+  cantidad   Int // Aquí es donde vive el stock real
+
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  detallePedidos DetallePedido[]
+}
+
+model Proveedor {
+  id        String     @id @default(uuid())
+  nombre    String     @unique
+  productos Producto[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Producto {
+  id               String       @id @default(uuid())
+  nombre           String
+  descripcion      String
+  precio           Float
+  stock            Int
+  unidadMedida     UnidadMedida
+  dosisPorHectarea Float
+  instruccionesUso String
+
+  marca       marca           @relation(fields: [marcaId], references: [id])
+  marcaId     String
+  categoria   Categoria       @relation(fields: [categoriaId], references: [id])
+  categoriaId String
+  proveedor   Proveedor       @relation(fields: [proveedorId], references: [id])
+  proveedorId String
+  inventarios Inventario[] // Un producto puede estar en varios registros de inventario
+  detalles    DetallePedido[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Categoria {
+  id          String     @id @default(uuid())
+  nombre      String
+  descripcion String
+  productos   Producto[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model marca {
+  id        String     @id @default(uuid())
+  nombre    String     @unique
+  productos Producto[]
+}
+
+model DetallePedido {
+  id             String     @id @default(uuid())
+  inventario     Inventario @relation(fields: [inventarioId], references: [id])
+  inventarioId   String
+  cantidad       Int
+  extras         String[]   @default([])
+  termino        String
+  precioUnitario Float
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  producto       Producto?  @relation(fields: [productoId], references: [id])
+  productoId     String?
 }
