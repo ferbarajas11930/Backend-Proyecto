@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrinterService } from '../printer/printer.service';
 import { PrismaService } from 'src/database/prisma.service';
 import { PrismaExceptionHandlerService } from 'src/common';
-import { getTicketReport } from '../reports/ticket.report';
+import { getTicketReport } from '../reports/ticket.report'; 
 import { getHelloWorldReport } from '../reports/hellow-world.report';
 
 @Injectable()

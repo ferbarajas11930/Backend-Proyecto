@@ -1,4 +1,4 @@
-/*
+
 import type { TDocumentDefinitions, Margins } from 'pdfmake/interfaces';
 import { Tickets } from '@prisma/client';
 
@@ -69,4 +69,3 @@ export const getTicketReport = (
     ],
   };
 };
-*/
