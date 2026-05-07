@@ -1,26 +1,27 @@
 import { Injectable } from '@nestjs/common';
 import { CreateDetallePedidoDto } from './dto/create-detalle-pedido.dto';
 import { UpdateDetallePedidoDto } from './dto/update-detalle-pedido.dto';
+import { PaginationDto } from 'src/common';
 
 @Injectable()
 export class DetallePedidoService {
-  create(createDetallePedidoDto: CreateDetallePedidoDto) {
-    return 'This action adds a new detallePedido';
+  async create(createDetallePedidoDto: CreateDetallePedidoDto) {
+    
   }
 
-  findAll() {
-    return `This action returns all detallePedido`;
+  async findAll(paginationDto: PaginationDto) {
+    
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} detallePedido`;
+  async findOne(id: string) {
+    
   }
 
-  update(id: number, updateDetallePedidoDto: UpdateDetallePedidoDto) {
-    return `This action updates a #${id} detallePedido`;
+  async update(id: string, updateDetallePedidoDto: UpdateDetallePedidoDto) {
+    
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} detallePedido`;
+  async remove(id: string) {
+    
   }
 }

@@ -8,5 +8,3 @@
 4. Ejecutar docker compose `docker compose up -d`
 5. Ejecutar migracion de prisma `npx prisma migrate dev`
 6. Ejecutar `pnpm run start:dev`
-
-Hola nuevo, funciona?

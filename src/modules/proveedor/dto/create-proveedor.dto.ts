@@ -1,1 +1,1 @@
-export class CreateProveedorDto {}
+export class CreateProveedorDto { }

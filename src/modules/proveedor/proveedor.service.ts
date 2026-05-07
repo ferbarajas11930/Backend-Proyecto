@@ -1,26 +1,96 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { CreateProveedorDto } from './dto/create-proveedor.dto';
 import { UpdateProveedorDto } from './dto/update-proveedor.dto';
+import { PrismaService } from "src/database/prisma.service";
+import { PaginationDto, PrismaExceptionHandlerService } from "src/common";
 
 @Injectable()
 export class ProveedorService {
-  create(createProveedorDto: CreateProveedorDto) {
-    return 'This action adds a new proveedor';
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
+  ) { }
+
+  async create(createProveedorDto: CreateProveedorDto) {
+    try {
+      const proveedor = await this.prisma.proveedor.create({
+        data: createProveedorDto
+      })
+      return proveedor;
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 
-  findAll() {
-    return `This action returns all proveedor`;
+  async findAll(paginationDto: PaginationDto) {
+    // Contar solo los proveedores disponibles
+    const totalPaginas = await this.prisma.proveedor.count({
+      where: { disponible: true }  // Filtro de Soft Delete
+    })
+    const paginaActual = paginationDto.page || 1;
+    const porPagina = paginationDto.limit || 10;
+
+    return {
+      data: await this.prisma.proveedor.findMany({
+        skip: (paginaActual - 1) * porPagina,
+        take: porPagina,
+        where: { disponible: true }, // Filtro de Soft Delete
+        orderBy: { nombre: 'asc' }
+      }),
+      meta: {
+        total: totalPaginas,
+        pagina: paginaActual,
+        registro: porPagina,
+        totalPaginas: Math.ceil(totalPaginas / porPagina)
+      }
+    }
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} proveedor`;
+  async findOne(id: string) {
+    // Buscar proveedor que esté disponible
+    const proveedor = await this.prisma.proveedor.findFirst({
+      where: { id, disponible: true }  // Filtro de Soft Delete
+    })
+
+    if (!proveedor) {
+      throw {
+        statusCode: HttpStatus.NOT_FOUND,
+        message: `Proveedor con el ID ${id} no encontrado o no está disponible`
+      }
+    }
+    return proveedor;
   }
 
-  update(id: number, updateProveedorDto: UpdateProveedorDto) {
-    return `This action updates a #${id} proveedor`;
+  async update(id: string, updateProveedorDto: UpdateProveedorDto) {
+    try {
+      // Verificamos primero si existe y está disponible
+      await this.findOne(id);
+
+      // Actualizamos el campo disponible a false en lugar de borrar
+      return await this.prisma.proveedor.update({
+        where: { id },
+        data: updateProveedorDto  // Filtro de Soft Delete
+      });
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} proveedor`;
+  async remove(id: string) {
+    try {
+      // Verificamos primero si existe y está disponible
+      await this.findOne(id);
+
+      // Actualizamos el campo disponible a false en lugar de borrar
+      return await this.prisma.proovedores.update({
+        where: { id },
+        data: { disponible: false }  // Filtro de Soft Delete
+      });
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 }

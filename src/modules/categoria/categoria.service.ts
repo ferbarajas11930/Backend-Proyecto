@@ -1,26 +1,82 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { CreateCategoriaDto } from './dto/create-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
+import { PrismaExceptionHandlerService } from 'src/common';
+import { PrismaService } from 'src/database/prisma.service';
 
 @Injectable()
 export class CategoriaService {
-  create(createCategoriaDto: CreateCategoriaDto) {
-    return 'This action adds a new categoria';
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
+  ) { }
+
+  async create(createCategoriaDto: CreateCategoriaDto) {
+    try {
+      return await this.prisma.categoria.create({
+        data: createCategoriaDto
+      })
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 
-  findAll() {
-    return `This action returns all categoria`;
+  async findAll() {
+    const totalPaginas = await this.prisma.categoria.count({
+      where: { disponible: true }
+    });
+
+    const paginaActual = 1;
+    const porPagina = 10;
+
+    return {
+      data: await this.prisma.categoria.findMany({
+        skip: (paginaActual - 1) * porPagina,
+        take: porPagina,
+        where: { disponible: true },
+        orderBy: { nombre: 'asc' }
+      }),
+      meta: { totalPaginas, paginaActual, porPagina }
+    }
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} categoria`;
+  async findOne(id: string) {
+    const categoria = await this.prisma.categoria.findFirst({
+      where: { id, disponible: true }
+    })
+
+    if (!categoria) {
+      throw {
+        statusCode: HttpStatus.NOT_FOUND,
+        message: `Categoría con el ID ${id} no encontrada o no está disponible`
+      }
+    }
+    return categoria;
   }
 
-  update(id: number, updateCategoriaDto: UpdateCategoriaDto) {
-    return `This action updates a #${id} categoria`;
+  async update(id: string, updateCategoriaDto: UpdateCategoriaDto) {
+    try {
+      return await this.prisma.categoria.update({
+        where: { id },
+        data: updateCategoriaDto
+      })
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+    }
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} categoria`;
+  async remove(id: string) {
+    try {
+      await this.findOne(id);
+
+      return await this.prisma.categoria.update({
+        where: { id },
+        data: { disponible: false }
+      })
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 }
