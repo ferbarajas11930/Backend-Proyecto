@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 const PdfPrinter = require('pdfmake');
-import { BufferOptions, TDocumentDefinitions } from 'pdfmake/interfaces';
+import { BufferOptions, TDocumentDefinitions }from 'pdfmake/interfaces';
 
 const fonts = {
   Roboto: {

@@ -116,3 +116,19 @@ model DetallePedido {
   producto       Producto?  @relation(fields: [productoId], references: [id])
   productoId     String?
 }
+
+
+model Tickets {
+  id           String   @id @default(uuid())
+  numeroTicket Int      @unique @default(autoincrement())
+  fechaHora    DateTime @default(now())
+  cliente      String
+  formaPago    FormaPago
+  subtotal     Float
+  iva          Float
+  total        Float
+  descuento    Float    @default(0)
+  tarifaEnvio  Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
