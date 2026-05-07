@@ -8,6 +8,12 @@ import { CommonModule } from './common/common.module';
 import { PrismaModule } from './database/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { ProveedorModule } from './proveedor/proveedor.module';
+import { InventarioModule } from './inventario/inventario.module';
+import { ProductoModule } from './producto/producto.module';
+import { CategoriaModule } from './categoria/categoria.module';
+import { MarcaModule } from './marca/marca.module';
+import { DetallePedidoModule } from './detalle-pedido/detalle-pedido.module';
 
 @Module({
   imports: [
@@ -23,6 +29,12 @@ import { UsersModule } from './users/users.module';
     CommonModule,
     PrismaModule,
     UsersModule,
+    ProveedorModule,
+    InventarioModule,
+    ProductoModule,
+    CategoriaModule,
+    MarcaModule,
+    DetallePedidoModule,
   ],
   controllers: [],
   providers: [],
