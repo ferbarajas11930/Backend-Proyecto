@@ -2,7 +2,7 @@ import { IsNumber, IsOptional, IsUUID } from 'class-validator';
 
 export class CreateTicketDto {
   @IsUUID()
-  pedidoId: string;
+  pedidoId?: string;
 
   @IsOptional()
   @IsNumber()
@@ -12,5 +12,4 @@ export class CreateTicketDto {
   @IsNumber()
   tarifaEnvio?: number;
 
-  // subtotal, iva y total ya no se reciben por el cliente
 }

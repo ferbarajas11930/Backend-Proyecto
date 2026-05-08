@@ -5,12 +5,8 @@ import { PaginationDto } from 'src/common';
 export declare class TicketsController {
     private readonly ticketsService;
     constructor(ticketsService: TicketsService);
-    create(createTicketDto: CreateTicketDto): Promise<import("@nestjs/common").HttpException | {
+    create(createTicketDto: CreateTicketDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        descuento: number;
-        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -18,17 +14,17 @@ export declare class TicketsController {
         subtotal: number;
         iva: number;
         total: number;
-    }>;
+        descuento: number;
+        tarifaEnvio: number;
+        createdAt: Date;
+        updatedAt: Date;
+    } | import("@nestjs/common").HttpException>;
     findAll(paginationDto: PaginationDto): Promise<{
         data: ({
             pedido: never;
             caja: never;
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            descuento: number;
-            tarifaEnvio: number;
             numeroTicket: number;
             fechaHora: Date;
             cliente: string;
@@ -36,6 +32,10 @@ export declare class TicketsController {
             subtotal: number;
             iva: number;
             total: number;
+            descuento: number;
+            tarifaEnvio: number;
+            createdAt: Date;
+            updatedAt: Date;
         })[];
         meta: {
             total: number;
@@ -49,10 +49,6 @@ export declare class TicketsController {
         caja: never;
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        descuento: number;
-        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -60,13 +56,13 @@ export declare class TicketsController {
         subtotal: number;
         iva: number;
         total: number;
+        descuento: number;
+        tarifaEnvio: number;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     update(id: string, updateTicketDto: UpdateTicketDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        descuento: number;
-        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -74,13 +70,13 @@ export declare class TicketsController {
         subtotal: number;
         iva: number;
         total: number;
+        descuento: number;
+        tarifaEnvio: number;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     remove(id: string): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        descuento: number;
-        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -88,5 +84,9 @@ export declare class TicketsController {
         subtotal: number;
         iva: number;
         total: number;
+        descuento: number;
+        tarifaEnvio: number;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
 }

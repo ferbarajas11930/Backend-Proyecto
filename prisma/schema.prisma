@@ -62,25 +62,25 @@ model Clientes {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-
+//Menu
 model Inventario {
-  id         String   @id @default(uuid())
-  producto   Producto @relation(fields: [productoId], references: [id])
-  productoId String
-  cantidad   Int // Aquí es donde vive el stock real
-  disponible Boolean @default(true)
+  id             String          @id @default(uuid())
+  producto       Producto        @relation(fields: [productoId], references: [id])
+  productoId     String
+  cantidad       Int
+  disponible     Boolean         @default(true)
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   detallePedidos DetallePedido[]
 }
 
 model Proveedor {
-  id        String     @id @default(uuid())
-  nombre    String     @unique
-  productos Producto[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String     @id @default(uuid())
+  nombre     String     @unique
+  productos  Producto[]
+  disponible Boolean    @default(true)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
 }
 
 model Producto {
@@ -88,12 +88,10 @@ model Producto {
   nombre           String
   descripcion      String
   precio           Float
-  stock            Int
   unidadMedida     UnidadMedida
   dosisPorHectarea Float
   instruccionesUso String
-
-  marca       marca           @relation(fields: [marcaId], references: [id])
+  marca       Marca           @relation(fields: [marcaId], references: [id])
   marcaId     String
   categoria   Categoria       @relation(fields: [categoriaId], references: [id])
   categoriaId String
@@ -107,16 +105,16 @@ model Producto {
 }
 
 model Categoria {
-  id          String     @id @default(uuid())
-  nombre      String
-  descripcion String
-  productos   Producto[]
+  id              String     @id @default(uuid())
+  nombre String
+  descripcion     String
+  productos       Producto[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model marca {
+model Marca {
   id        String     @id @default(uuid())
   nombre    String     @unique
   productos Producto[]

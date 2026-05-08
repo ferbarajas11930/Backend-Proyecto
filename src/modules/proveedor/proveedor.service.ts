@@ -84,7 +84,7 @@ export class ProveedorService {
       await this.findOne(id);
 
       // Actualizamos el campo disponible a false en lugar de borrar
-      return await this.prisma.proovedores.update({
+      return await this.prisma.proveedor.update({
         where: { id },
         data: { disponible: false }  // Filtro de Soft Delete
       });

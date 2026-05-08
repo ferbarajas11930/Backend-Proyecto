@@ -1,5 +1,5 @@
 export declare class CreateTicketDto {
-    pedidoId: string;
+    pedidoId?: string;
     descuento?: number;
     tarifaEnvio?: number;
 }
