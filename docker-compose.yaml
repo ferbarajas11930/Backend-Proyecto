@@ -1,13 +1,13 @@
-name: Proyecto-Final-CPAI 
+name: Proyecto-Final-CPAI
 
 services:
   servicio-db:
     image: postgres:16.2
     restart: always
     volumes:
-      - ./postgres-data:/var/lib/postgresql/data
+      - ./bd-limpia:/var/lib/postgresql/data
     ports:
-      - '5433:5432'  # 3. CAMBIA EL PUERTO (Solo el número de la izquierda)
+      - '5433:5432' # 3. CAMBIA EL PUERTO (Solo el número de la izquierda)
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 123456

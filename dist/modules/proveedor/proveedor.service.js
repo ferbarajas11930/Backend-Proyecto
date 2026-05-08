@@ -79,7 +79,7 @@ let ProveedorService = class ProveedorService {
     async remove(id) {
         try {
             await this.findOne(id);
-            return await this.prisma.proovedores.update({
+            return await this.prisma.proveedor.update({
                 where: { id },
                 data: { disponible: false }
             });

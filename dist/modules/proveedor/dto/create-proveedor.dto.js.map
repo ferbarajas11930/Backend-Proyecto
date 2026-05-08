@@ -1,1 +1,1 @@
-{"version":3,"file":"create-proveedor.dto.js","sourceRoot":"","sources":["../../../../src/modules/proveedor/dto/create-proveedor.dto.ts"],"names":[],"mappings":";;;AAAA,MAAa,kBAAkB;CAAI;AAAnC,gDAAmC"}
+{"version":3,"file":"create-proveedor.dto.js","sourceRoot":"","sources":["../../../../src/modules/proveedor/dto/create-proveedor.dto.ts"],"names":[],"mappings":";;;;;;;;;;;;AAAA,MAAa,kBAAkB;IAA/B;QAUE,eAAU,GAAa,IAAI,CAAC;IAC9B,CAAC;CAAA;AAXD,gDAWC;AARC;IADC,QAAQ,EAAE;;2DACa;AAGxB;IADC,QAAQ,EAAE;;oDACQ;AAInB;IAFC,SAAS,EAAE;IACX,UAAU,EAAE;;sDACe"}

@@ -6,8 +6,12 @@ export declare class TicketsService {
     private readonly prisma;
     private readonly prismaExceptionHandler;
     constructor(prisma: PrismaService, prismaExceptionHandler: PrismaExceptionHandlerService);
-    create(createTicketDto: CreateTicketDto): Promise<{
+    create(createTicketDto: CreateTicketDto): Promise<import("@nestjs/common").HttpException | {
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        descuento: number;
+        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -15,17 +19,14 @@ export declare class TicketsService {
         subtotal: number;
         iva: number;
         total: number;
-        descuento: number;
-        tarifaEnvio: number;
-        createdAt: Date;
-        updatedAt: Date;
-    } | import("@nestjs/common").HttpException>;
+    }>;
     findAll(paginationDto: PaginationDto): Promise<{
-        data: ({
-            pedido: never;
-            caja: never;
-        } & {
+        data: {
             id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            descuento: number;
+            tarifaEnvio: number;
             numeroTicket: number;
             fechaHora: Date;
             cliente: string;
@@ -33,11 +34,7 @@ export declare class TicketsService {
             subtotal: number;
             iva: number;
             total: number;
-            descuento: number;
-            tarifaEnvio: number;
-            createdAt: Date;
-            updatedAt: Date;
-        })[];
+        }[];
         meta: {
             total: number;
             pagina: number;
@@ -46,10 +43,11 @@ export declare class TicketsService {
         };
     }>;
     findOne(id: string): Promise<{
-        pedido: never;
-        caja: never;
-    } & {
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        descuento: number;
+        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -57,13 +55,13 @@ export declare class TicketsService {
         subtotal: number;
         iva: number;
         total: number;
-        descuento: number;
-        tarifaEnvio: number;
-        createdAt: Date;
-        updatedAt: Date;
     }>;
     update(id: string, updateTicketDto: UpdateTicketDto): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        descuento: number;
+        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -71,13 +69,13 @@ export declare class TicketsService {
         subtotal: number;
         iva: number;
         total: number;
-        descuento: number;
-        tarifaEnvio: number;
-        createdAt: Date;
-        updatedAt: Date;
     }>;
     remove(id: string): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        descuento: number;
+        tarifaEnvio: number;
         numeroTicket: number;
         fechaHora: Date;
         cliente: string;
@@ -85,9 +83,5 @@ export declare class TicketsService {
         subtotal: number;
         iva: number;
         total: number;
-        descuento: number;
-        tarifaEnvio: number;
-        createdAt: Date;
-        updatedAt: Date;
     }>;
 }

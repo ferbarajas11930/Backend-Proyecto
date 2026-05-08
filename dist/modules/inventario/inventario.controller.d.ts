@@ -9,6 +9,7 @@ export declare class InventarioController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;
@@ -17,6 +18,7 @@ export declare class InventarioController {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            disponible: boolean;
             productoId: string;
             cantidad: number;
         }[];
@@ -30,6 +32,7 @@ export declare class InventarioController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;
@@ -37,6 +40,7 @@ export declare class InventarioController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;

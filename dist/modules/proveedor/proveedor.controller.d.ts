@@ -9,6 +9,7 @@ export declare class ProveedorController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
     }>;
     findAll(PaginationDto: PaginationDto): Promise<{
@@ -16,6 +17,7 @@ export declare class ProveedorController {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            disponible: boolean;
             nombre: string;
         }[];
         meta: {
@@ -29,13 +31,21 @@ export declare class ProveedorController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
     }>;
     update(id: string, updateProveedorDto: UpdateProveedorDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
     }>;
-    remove(id: string): Promise<any>;
+    remove(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        disponible: boolean;
+        nombre: string;
+    }>;
 }

@@ -10,6 +10,7 @@ export declare class InventarioService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;
@@ -18,6 +19,7 @@ export declare class InventarioService {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            disponible: boolean;
             productoId: string;
             cantidad: number;
         }[];
@@ -31,6 +33,7 @@ export declare class InventarioService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;
@@ -38,6 +41,7 @@ export declare class InventarioService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         productoId: string;
         cantidad: number;
     }>;
