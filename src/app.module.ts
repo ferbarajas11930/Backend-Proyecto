@@ -17,6 +17,12 @@ import { DetallePedidoModule } from './modules/detalle-pedido/detalle-pedido.mod
 import { TicketsModule } from './modules/tickets/tickets.module';
 import { TicketsReportModule } from './modules/tickets-report/tickets-report.module';
 import { PrinterModule } from './modules/printer/printer.module';
+import { ClientesModule } from './clientes/clientes.module';
+import { PedidosModule } from './pedidos/pedidos.module';
+import { SucursalesModule } from './sucursales/sucursales.module';
+import { EmpleadosModule } from './empleados/empleados.module';
+import { CajasModule } from './cajas/cajas.module';
+import { InfoBodegaModule } from './info-bodega/info-bodega.module';
 
 @Module({
   imports: [
@@ -41,6 +47,12 @@ import { PrinterModule } from './modules/printer/printer.module';
     TicketsModule,
     TicketsReportModule,
     PrinterModule,
+    ClientesModule,
+    PedidosModule,
+    SucursalesModule,
+    EmpleadosModule,
+    CajasModule,
+    InfoBodegaModule,
     
 
   ],
