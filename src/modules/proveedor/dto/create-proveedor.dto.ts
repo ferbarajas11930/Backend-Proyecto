@@ -1,6 +1,6 @@
 import { IsBoolean, IsEmail, IsOptional, IsString } from 'class-validator';
 
-export class CreateProveedoresDto {
+export class CreateProveedorDto {
   @IsString()
   nombre!: string;
 

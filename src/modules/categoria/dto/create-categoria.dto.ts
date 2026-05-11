@@ -7,9 +7,6 @@ export class CreateCategoriaDto {
   @IsString()
   descripcion!: string;
 
-  @IsString()
-  productos!: string[];
-
   @IsOptional()
   @IsBoolean()
   disponible!: boolean;
