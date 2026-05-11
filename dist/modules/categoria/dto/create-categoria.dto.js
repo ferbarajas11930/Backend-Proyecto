@@ -10,23 +10,25 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateCategoriaDto = void 0;
+const class_validator_1 = require("class-validator");
 class CreateCategoriaDto {
 }
 exports.CreateCategoriaDto = CreateCategoriaDto;
 __decorate([
-    IsString(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], CreateCategoriaDto.prototype, "nombreCategoria", void 0);
+], CreateCategoriaDto.prototype, "nombre", void 0);
 __decorate([
-    IsString(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateCategoriaDto.prototype, "descripcion", void 0);
 __decorate([
-    IsString(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", Array)
-], CreateCategoriaDto.prototype, "producto", void 0);
+], CreateCategoriaDto.prototype, "productos", void 0);
 __decorate([
-    IsBoolean(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CreateCategoriaDto.prototype, "disponible", void 0);
 //# sourceMappingURL=create-categoria.dto.js.map

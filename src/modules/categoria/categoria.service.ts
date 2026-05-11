@@ -1,8 +1,8 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { CreateCategoriaDto } from './dto/create-categoria.dto';
 import { UpdateCategoriaDto } from './dto/update-categoria.dto';
 import { PrismaExceptionHandlerService } from 'src/common';
 import { PrismaService } from 'src/database/prisma.service';
+import { CreateCajaDto } from '../cajas/dto/create-caja.dto';
 
 @Injectable()
 export class CategoriaService {
@@ -11,14 +11,14 @@ export class CategoriaService {
     private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
   ) { }
 
-  async create(createCategoriaDto: CreateCategoriaDto) {
+  async create(createCajaDto: CreateCajaDto) {
     try {
-      return await this.prisma.categoria.create({
-        data: createCategoriaDto
-      })
+      return await this.prisma.cajas.create({
+        data: createCajaDto,
+        include: { ticket: true },
+      });
     } catch (error) {
-      this.prismaExceptionHandler.handleDBException(error);
-      throw error;
+      return this.prismaExceptionHandler.handleDBException(error);
     }
   }
 
@@ -56,13 +56,13 @@ export class CategoriaService {
   }
 
   async update(id: string, updateCategoriaDto: UpdateCategoriaDto) {
-    try {
+    try{
       return await this.prisma.categoria.update({
         where: { id },
-        data: updateCategoriaDto
-      })
-    } catch (error) {
-      this.prismaExceptionHandler.handleDBException(error);
+        data: updateCategoriaDto,
+      });
+    }catch(error){
+      return this.prismaExceptionHandler.handleDBException(error);
     }
   }
 

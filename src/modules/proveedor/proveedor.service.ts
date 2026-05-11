@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { CreateProveedorDto } from './dto/create-proveedor.dto';
+import { CreateProveedoresDto} from './dto/create-proveedor.dto';
 import { UpdateProveedorDto } from './dto/update-proveedor.dto';
 import { PrismaService } from "src/database/prisma.service";
 import { PaginationDto, PrismaExceptionHandlerService } from "src/common";
@@ -11,10 +11,10 @@ export class ProveedorService {
     private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
   ) { }
 
-  async create(createProveedorDto: CreateProveedorDto) {
+  async create(createProveedoresDto: CreateProveedoresDto) {
     try {
       const proveedor = await this.prisma.proveedor.create({
-        data: createProveedorDto
+      data: createProveedoresDto
       })
       return proveedor;
     } catch (error) {

@@ -10,27 +10,18 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateInventarioDto = void 0;
+const class_validator_1 = require("class-validator");
 class CreateInventarioDto {
 }
 exports.CreateInventarioDto = CreateInventarioDto;
 __decorate([
-    IsUUID(),
-    IsString(),
+    (0, class_validator_1.IsUUID)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateInventarioDto.prototype, "productoId", void 0);
 __decorate([
-    IsUUID(),
-    IsString(),
-    __metadata("design:type", String)
-], CreateInventarioDto.prototype, "sucursalId", void 0);
-__decorate([
-    IsNumber(),
-    Min(0, { message: 'El stock no puede ser 0' }),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(0, { message: 'El stock no puede ser 0' }),
     __metadata("design:type", Number)
-], CreateInventarioDto.prototype, "stock", void 0);
-__decorate([
-    IsNumber(),
-    Min(0, { message: 'El precio no puede ser 0' }),
-    __metadata("design:type", Number)
-], CreateInventarioDto.prototype, "precio", void 0);
+], CreateInventarioDto.prototype, "cantidad", void 0);
 //# sourceMappingURL=create-inventario.dto.js.map

@@ -1,6 +1,6 @@
 export declare class CreateCategoriaDto {
-    nombreCategoria: string;
+    nombre: string;
     descripcion: string;
-    producto: string[];
-    disponible?: boolean;
+    productos: string[];
+    disponible: boolean;
 }

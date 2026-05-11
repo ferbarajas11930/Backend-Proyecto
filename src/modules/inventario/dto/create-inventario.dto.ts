@@ -1,17 +1,16 @@
+import { ApiProperty } from "@nestjs/swagger";
+import { IsBoolean, IsInt, IsNumber, IsString, IsUUID, Min } from "class-validator";
+
 export class CreateInventarioDto {
   @IsUUID()
   @IsString()
+
   productoId?: string;
 
-  @IsUUID()
-  @IsString()
-  sucursalId?: string;
 
-  @IsNumber()
+
+  @IsInt()
   @Min(0, { message: 'El stock no puede ser 0' })
-  stock: number;
+  cantidad?: number;
 
-  @IsNumber()
-  @Min(0, { message: 'El precio no puede ser 0' })
-  precio: number;
 }

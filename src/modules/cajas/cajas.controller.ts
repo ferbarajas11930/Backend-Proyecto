@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { CajasService } from './cajas.service';
 import { CreateCajaDto } from './dto/create-caja.dto';
 import { UpdateCajaDto } from './dto/update-caja.dto';
+import { PaginationDto } from 'src/common/dto/pagination.dto';
 
 @Controller('cajas')
 export class CajasController {
@@ -13,22 +14,22 @@ export class CajasController {
   }
 
   @Get()
-  findAll() {
-    return this.cajasService.findAll();
+  findAll(@Query() paginationDto: PaginationDto) {
+    return this.cajasService.findAll(paginationDto);
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.cajasService.findOne(+id);
+    return this.cajasService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateCajaDto: UpdateCajaDto) {
-    return this.cajasService.update(+id, updateCajaDto);
+    return this.cajasService.update(id, updateCajaDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.cajasService.remove(+id);
+    return this.cajasService.remove(id);
   }
 }

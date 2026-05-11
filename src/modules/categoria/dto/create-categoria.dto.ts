@@ -1,13 +1,16 @@
+import { IsBoolean, IsOptional, IsString } from 'class-validator';
+
 export class CreateCategoriaDto {
-  @IsString()
-  nombreCategoria: string;
+  @IsString()  
+  nombre!: string;
 
   @IsString()
-  descripcion: string;
+  descripcion!: string;
 
   @IsString()
-  producto: string[];
+  productos!: string[];
 
+  @IsOptional()
   @IsBoolean()
-  disponible?: boolean;
+  disponible!: boolean;
 }

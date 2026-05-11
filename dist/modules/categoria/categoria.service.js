@@ -18,15 +18,15 @@ let CategoriaService = class CategoriaService {
         this.prisma = prisma;
         this.prismaExceptionHandler = prismaExceptionHandler;
     }
-    async create(createCategoriaDto) {
+    async create(createCajaDto) {
         try {
-            return await this.prisma.categoria.create({
-                data: createCategoriaDto
+            return await this.prisma.cajas.create({
+                data: createCajaDto,
+                include: { ticket: true },
             });
         }
         catch (error) {
-            this.prismaExceptionHandler.handleDBException(error);
-            throw error;
+            return this.prismaExceptionHandler.handleDBException(error);
         }
     }
     async findAll() {
@@ -61,11 +61,11 @@ let CategoriaService = class CategoriaService {
         try {
             return await this.prisma.categoria.update({
                 where: { id },
-                data: updateCategoriaDto
+                data: updateCategoriaDto,
             });
         }
         catch (error) {
-            this.prismaExceptionHandler.handleDBException(error);
+            return this.prismaExceptionHandler.handleDBException(error);
         }
     }
     async remove(id) {

@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateProveedorDto = void 0;
+const class_validator_1 = require("class-validator");
 class CreateProveedorDto {
     constructor() {
         this.disponible = true;
@@ -17,16 +18,16 @@ class CreateProveedorDto {
 }
 exports.CreateProveedorDto = CreateProveedorDto;
 __decorate([
-    IsString(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateProveedorDto.prototype, "nombreProveedor", void 0);
 __decorate([
-    IsString(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", Array)
 ], CreateProveedorDto.prototype, "producto", void 0);
 __decorate([
-    IsBoolean(),
-    IsOptional(),
+    (0, class_validator_1.IsBoolean)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", Boolean)
 ], CreateProveedorDto.prototype, "disponible", void 0);
 //# sourceMappingURL=create-proveedor.dto.js.map

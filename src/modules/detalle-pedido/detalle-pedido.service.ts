@@ -5,6 +5,8 @@ import { PaginationDto } from 'src/common';
 
 @Injectable()
 export class DetallePedidoService {
+
+  
   async create(createDetallePedidoDto: CreateDetallePedidoDto) {
     
   }

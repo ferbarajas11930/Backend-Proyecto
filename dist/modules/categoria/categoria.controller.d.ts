@@ -5,18 +5,36 @@ import { PaginationDto } from 'src/common';
 export declare class CategoriaController {
     private readonly categoriaService;
     constructor(categoriaService: CategoriaService);
-    create(createCategoriaDto: CreateCategoriaDto): Promise<{
+    create(createCategoriaDto: CreateCategoriaDto): Promise<import("@nestjs/common").HttpException | ({
+        ticket: {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            formaPago: import("@prisma/client").$Enums.FormaPago;
+            numeroTicket: number;
+            fechaHora: Date;
+            cliente: string;
+            subtotal: number;
+            iva: number;
+            total: number;
+            descuento: number;
+            tarifaEnvio: number;
+        };
+    } & {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        nombre: string;
-        descripcion: string;
-    }>;
+        ticketId: string;
+        formaPago: import("@prisma/client").$Enums.FormaPago;
+        numeroCaja: number;
+        fechaPago: Date;
+    })>;
     findAll(PaginationDto: PaginationDto): Promise<{
         data: {
             id: string;
             createdAt: Date;
             updatedAt: Date;
+            disponible: boolean;
             nombre: string;
             descripcion: string;
         }[];
@@ -30,20 +48,23 @@ export declare class CategoriaController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
         descripcion: string;
     }>;
-    update(id: string, updateCategoriaDto: UpdateCategoriaDto): Promise<{
+    update(id: string, updateCategoriaDto: UpdateCategoriaDto): Promise<import("@nestjs/common").HttpException | {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
         descripcion: string;
-    } | undefined>;
+    }>;
     remove(id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        disponible: boolean;
         nombre: string;
         descripcion: string;
     }>;

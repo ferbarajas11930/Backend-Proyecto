@@ -17,12 +17,12 @@ import { DetallePedidoModule } from './modules/detalle-pedido/detalle-pedido.mod
 import { TicketsModule } from './modules/tickets/tickets.module';
 import { TicketsReportModule } from './modules/tickets-report/tickets-report.module';
 import { PrinterModule } from './modules/printer/printer.module';
-import { ClientesModule } from './clientes/clientes.module';
-import { PedidosModule } from './pedidos/pedidos.module';
-import { SucursalesModule } from './sucursales/sucursales.module';
-import { EmpleadosModule } from './empleados/empleados.module';
-import { CajasModule } from './cajas/cajas.module';
-import { InfoBodegaModule } from './info-bodega/info-bodega.module';
+import { ClientesModule } from './modules/clientes/clientes.module';
+import { PedidosModule } from './modules/pedidos/pedidos.module';
+import { SucursalesModule } from './modules/sucursales/sucursales.module';
+import { EmpleadosModule } from './modules/empleados/empleados.module';
+import { CajasModule } from './modules/cajas/cajas.module';
+import { InfoBodegaModule } from './modules/info-bodega/info-bodega.module';
 
 @Module({
   imports: [
@@ -53,8 +53,6 @@ import { InfoBodegaModule } from './info-bodega/info-bodega.module';
     EmpleadosModule,
     CajasModule,
     InfoBodegaModule,
-    
-
   ],
   controllers: [],
   providers: [],

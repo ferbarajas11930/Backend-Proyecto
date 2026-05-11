@@ -26,6 +26,12 @@ const detalle_pedido_module_1 = require("./modules/detalle-pedido/detalle-pedido
 const tickets_module_1 = require("./modules/tickets/tickets.module");
 const tickets_report_module_1 = require("./modules/tickets-report/tickets-report.module");
 const printer_module_1 = require("./modules/printer/printer.module");
+const clientes_module_1 = require("./modules/clientes/clientes.module");
+const pedidos_module_1 = require("./modules/pedidos/pedidos.module");
+const sucursales_module_1 = require("./modules/sucursales/sucursales.module");
+const empleados_module_1 = require("./modules/empleados/empleados.module");
+const cajas_module_1 = require("./modules/cajas/cajas.module");
+const info_bodega_module_1 = require("./modules/info-bodega/info-bodega.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -53,6 +59,12 @@ exports.AppModule = AppModule = __decorate([
             tickets_module_1.TicketsModule,
             tickets_report_module_1.TicketsReportModule,
             printer_module_1.PrinterModule,
+            clientes_module_1.ClientesModule,
+            pedidos_module_1.PedidosModule,
+            sucursales_module_1.SucursalesModule,
+            empleados_module_1.EmpleadosModule,
+            cajas_module_1.CajasModule,
+            info_bodega_module_1.InfoBodegaModule,
         ],
         controllers: [],
         providers: [],

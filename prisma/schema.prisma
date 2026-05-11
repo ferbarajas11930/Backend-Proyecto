@@ -58,7 +58,6 @@ model Clientes {
   telefono String
   email    String    @unique
   pedidos  Pedidos[]
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -184,6 +183,7 @@ model Empleados {
   nombre          String
   apellido        String
   puesto          String
+  fechaNacimiento DateTime
   domicilio       String
   telefono        String
   correo          String     @unique

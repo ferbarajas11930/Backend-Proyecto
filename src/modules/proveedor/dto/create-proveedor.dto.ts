@@ -1,12 +1,11 @@
-export class CreateProveedorDto {
-  // Pendiente de revisión
-  @IsString()
-  nombreProveedor: string;
+import { IsBoolean, IsEmail, IsOptional, IsString } from 'class-validator';
 
+export class CreateProveedoresDto {
   @IsString()
-  producto: string[];
+  nombre!: string;
 
-  @IsBoolean()
+  
   @IsOptional()
-  disponible?: boolean = true;
+  @IsBoolean()
+  disponible?: boolean;
 }
