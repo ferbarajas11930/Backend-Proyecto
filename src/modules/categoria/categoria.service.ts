@@ -57,7 +57,7 @@ export class CategoriaService {
 
   async update(id: string, updateCategoriaDto: UpdateCategoriaDto) {
     try{
-      return await this.prisma.categoria.update({
+return await this.prisma.categoria.update({
         where: { id },
         data: updateCategoriaDto,
       });

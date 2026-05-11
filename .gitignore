@@ -25,3 +25,5 @@ bd-limpia/
 db-fresca/
 postgres/
 postgres-data/
+node_modules/
+dist/

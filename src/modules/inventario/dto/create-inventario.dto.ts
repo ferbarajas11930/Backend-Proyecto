@@ -4,13 +4,12 @@ import { IsBoolean, IsInt, IsNumber, IsString, IsUUID, Min } from "class-validat
 export class CreateInventarioDto {
   @IsUUID()
   @IsString()
-
-  productoId?: string;
+  productoId!: string;
 
 
 
   @IsInt()
   @Min(0, { message: 'El stock no puede ser 0' })
-  cantidad?: number;
+  cantidad!: number;
 
 }

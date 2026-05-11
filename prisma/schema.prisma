@@ -53,14 +53,15 @@ model User {
 }
 
 model Clientes {
-  id       String    @id @default(uuid())
-  nombre   String
-  telefono String
-  email    String    @unique
-  pedidos  Pedidos[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        String    @id @default(uuid())
+  nombre    String
+  telefono  String
+  email     String    @unique
+  pedidos   Pedidos[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
+
 //Menu
 model Inventario {
   id             String          @id @default(uuid())
@@ -83,45 +84,45 @@ model Proveedor {
 }
 
 model Producto {
-  id               String       @id @default(uuid())
+  id               String          @id @default(uuid())
   nombre           String
   descripcion      String
   precio           Float
   unidadMedida     UnidadMedida
   dosisPorHectarea Float
   instruccionesUso String
-  marca       Marca           @relation(fields: [marcaId], references: [id])
-  marcaId     String
-  categoria   Categoria       @relation(fields: [categoriaId], references: [id])
-  categoriaId String
-  proveedor   Proveedor       @relation(fields: [proveedorId], references: [id])
-  proveedorId String
-  inventarios Inventario[] // Un producto puede estar en varios registros de inventario
-  detalles    DetallePedido[]
+  marca            Marca           @relation(fields: [marcaId], references: [id])
+  marcaId          String
+  categoria        Categoria       @relation(fields: [categoriaId], references: [id])
+  categoriaId      String
+  proveedor        Proveedor       @relation(fields: [proveedorId], references: [id])
+  proveedorId      String
+  inventarios      Inventario[] // Un producto puede estar en varios registros de inventario
+  detalles         DetallePedido[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model InfoBodega{
-id String @id @default(uuid())
-nombre String
-telefono String
-dueno String
-correo String
-logo String
-createdAt    DateTime      @default(now())
-updatedAt    DateTime      @updatedAt
+model InfoBodega {
+  id        String   @id @default(uuid())
+  nombre    String
+  telefono  String
+  dueno     String
+  correo    String
+  logo      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Categoria {
-  id              String     @id @default(uuid())
-  nombre String
-  descripcion     String
-  productos       Producto[]
-  disponible      Boolean    @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String     @id @default(uuid())
+  nombre      String
+  descripcion String
+  productos   Producto[]
+  disponible  Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
 }
 
 model Marca {
@@ -136,12 +137,14 @@ model DetallePedido {
   inventarioId   String
   cantidad       Int
   precioUnitario Float
-  createdAt      DateTime   @default(now())
-  updatedAt      DateTime   @updatedAt
+  sucursal       Sucursales @relation(fields: [sucursalId], references: [id])
+  sucursalId     String
   producto       Producto?  @relation(fields: [productoId], references: [id])
   productoId     String?
   pedidos        Pedidos?   @relation(fields: [pedidosId], references: [id])
   pedidosId      String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 }
 
 model Tickets {
@@ -162,20 +165,20 @@ model Tickets {
 }
 
 model Pedidos {
-id           String       @id @default(uuid())
-  numeroPedido Int          @unique @default(autoincrement())
-  fechaHora    DateTime     @default(now())
-  cliente      Clientes     @relation(fields: [clienteId], references: [id])
+  id           String          @id @default(uuid())
+  numeroPedido Int             @unique @default(autoincrement())
+  fechaHora    DateTime        @default(now())
+  cliente      Clientes        @relation(fields: [clienteId], references: [id])
   clienteId    String
-  sucursal     Sucursales   @relation(fields: [sucursalId], references: [id])
+  sucursal     Sucursales      @relation(fields: [sucursalId], references: [id])
   sucursalId   String
-  estado       EstadoPedido @default(PENDIENTE)
-  disponible   Boolean      @default(true)
+  estado       EstadoPedido    @default(PENDIENTE)
+  disponible   Boolean         @default(true)
   detalles     DetallePedido[]
-  ticket       Tickets?     @relation(fields: [ticketsId], references: [id])
+  ticket       Tickets?        @relation(fields: [ticketsId], references: [id])
   ticketsId    String?
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
 }
 
 model Empleados {
@@ -198,28 +201,29 @@ model Empleados {
 }
 
 model Sucursales {
-id          String      @id @default(uuid())
-nombre      String
-direccion   String
-telefono    String
-municipio   String
-estado      String
-cp          String
-horario     String
-disponible  Boolean     @default(true)
-empleados   Empleados[]
-pedidos     Pedidos[]
-createdAt   DateTime    @default(now())
-updatedAt   DateTime    @updatedAt
+  id            String          @id @default(uuid())
+  nombre        String
+  direccion     String
+  telefono      String
+  municipio     String
+  estado        String
+  cp            String
+  horario       String
+  disponible    Boolean         @default(true)
+  empleados     Empleados[]
+  pedidos       Pedidos[]
+  detallePedido DetallePedido[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
 }
 
 model Cajas {
-  id             String    @id @default(uuid())
-  numeroCaja     Int       @unique @default(autoincrement())
-  ticket         Tickets   @relation(fields: [ticketId], references: [id])
-  ticketId       String    @unique
-  formaPago      FormaPago
-  fechaPago      DateTime  @default(now())
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  id         String    @id @default(uuid())
+  numeroCaja Int       @unique @default(autoincrement())
+  ticket     Tickets   @relation(fields: [ticketId], references: [id])
+  ticketId   String    @unique
+  formaPago  FormaPago
+  fechaPago  DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 }

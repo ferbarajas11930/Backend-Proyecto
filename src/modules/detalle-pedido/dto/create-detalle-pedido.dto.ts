@@ -1,24 +1,22 @@
+import { IsArray, IsInt, IsNumber, IsOptional,IsString, IsUUID, Min } from "class-validator";
+
 export class CreateDetallePedidoDto {
-  @IsUUID()
+  @IsOptional()
   @IsString()
-  productoId: string;
+  inventarioId!: string;
 
   @IsInt()
   @Min(1, { message: 'La cantidad debe ser mayor o igual a 1' })
-  cantidad: number;
+  cantidad!: number;
 
-  @IsArray()
-  @IsString({ each: true })
-  @IsOptional()
-  extras?: string[];
 
   @IsNumber()
   @Min(0, { message: 'El precio unitario debe ser mayor a 0' })
-  precioUnitario: float;
+  precioUnitario?: number;
 
   @IsUUID()
   @IsString()
-  sucursalId: string;
+  sucursalId?: string;
 
   @IsUUID()
   @IsString()
