@@ -8,7 +8,7 @@ import { PaginationDto } from 'src/common';
 export class InventarioController {
   constructor(private readonly inventarioService: InventarioService) {}
 
-  @Post()
+  @Post('create')
   create(@Body() createInventarioDto: CreateInventarioDto) {
     return this.inventarioService.create(createInventarioDto);
   }

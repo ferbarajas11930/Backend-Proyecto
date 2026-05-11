@@ -1,4 +1,4 @@
 import { PartialType } from '@nestjs/swagger';
-import { CreateSucursaleDto } from './create-sucursale.dto';
+import { CreateSucursalesDto } from './create-sucursale.dto';
 
-export class UpdateSucursaleDto extends PartialType(CreateSucursaleDto) {}
+export class UpdateSucursaleDto extends PartialType(CreateSucursalesDto) {}

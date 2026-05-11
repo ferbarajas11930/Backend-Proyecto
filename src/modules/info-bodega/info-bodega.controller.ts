@@ -1,34 +1,35 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { InfoBodegaService } from './info-bodega.service';
 import { CreateInfoBodegaDto } from './dto/create-info-bodega.dto';
 import { UpdateInfoBodegaDto } from './dto/update-info-bodega.dto';
+import { PaginationDto } from 'src/common';
 
 @Controller('info-bodega')
 export class InfoBodegaController {
   constructor(private readonly infoBodegaService: InfoBodegaService) {}
 
-  @Post()
+  @Post('create')
   create(@Body() createInfoBodegaDto: CreateInfoBodegaDto) {
     return this.infoBodegaService.create(createInfoBodegaDto);
   }
 
-  @Get()
-  findAll() {
-    return this.infoBodegaService.findAll();
+  @Get('findAll')
+  findAll(@Query() paginationDto: PaginationDto) {
+    return this.infoBodegaService.findAll(paginationDto);
   }
 
-  @Get(':id')
+  @Get('findB/:id')
   findOne(@Param('id') id: string) {
-    return this.infoBodegaService.findOne(+id);
+    return this.infoBodegaService.findOne(id);
   }
 
-  @Patch(':id')
+  @Patch('update/:id')
   update(@Param('id') id: string, @Body() updateInfoBodegaDto: UpdateInfoBodegaDto) {
-    return this.infoBodegaService.update(+id, updateInfoBodegaDto);
+    return this.infoBodegaService.update(id, updateInfoBodegaDto);
   }
 
-  @Delete(':id')
+  @Delete('delete/:id')
   remove(@Param('id') id: string) {
-    return this.infoBodegaService.remove(+id);
+    return this.infoBodegaService.remove(id);
   }
 }

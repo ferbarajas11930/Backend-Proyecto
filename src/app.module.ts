@@ -53,6 +53,7 @@ import { InfoBodegaModule } from './modules/info-bodega/info-bodega.module';
     EmpleadosModule,
     CajasModule,
     InfoBodegaModule,
+    
   ],
   controllers: [],
   providers: [],

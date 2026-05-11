@@ -22,7 +22,7 @@ export class TicketsService {
         throw new BadRequestException(`El pedido con ID ${createTicketDto.pedidoId} ya tiene un ticket generado.`);
       }
       // 2. Buscar el pedido incluyendo sus detalles (productos y precios)
-    
+
       const pedido = await this.prisma.pedidos.findUnique({
         where: { id: createTicketDto.pedidoId },
         include: { detalles: true } // Verifica que incluya los detalles para el cálculo correcto
@@ -50,7 +50,7 @@ export class TicketsService {
           descuento,
           tarifaEnvio: envio
         },
-        include: { pedido: true },
+        include: { pedidos: true },
       });
     } catch (error) {
       if (error instanceof BadRequestException || error instanceof NotFoundException) {
@@ -70,7 +70,7 @@ export class TicketsService {
         skip: (paginaActual - 1) * porPagina,
         take: porPagina,
         orderBy: { fechaHora: 'desc' },
-        include: { pedido: true, caja: true },
+        include: { pedidos: true, caja: true },
       }),
       meta: {
         total,
@@ -84,7 +84,7 @@ export class TicketsService {
   async findOne(id: string) {
     const ticket = await this.prisma.tickets.findUnique({
       where: { id },
-      include: { pedido: true, caja: true },
+      include: { pedidos: true, caja: true },
     });
     if (!ticket) {
       throw {

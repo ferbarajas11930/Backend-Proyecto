@@ -8,7 +8,7 @@ import { PaginationDto } from 'src/common';
 export class DetallePedidoController {
   constructor(private readonly detallePedidoService: DetallePedidoService) {}
 
-  @Post()
+  @Post('create')
   create(@Body() createDetallePedidoDto: CreateDetallePedidoDto) {
     return this.detallePedidoService.create(createDetallePedidoDto);
   }

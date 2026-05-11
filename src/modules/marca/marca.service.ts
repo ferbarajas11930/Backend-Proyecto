@@ -33,7 +33,8 @@ export class MarcaService {
         skip: (paginaActual - 1) * porPagina,
         take: porPagina,
         where: { disponible: true }, // <-- Filtro Soft Delete
-        orderBy: { nombreCategoria: 'asc' }
+        //orderBy: { nombreCategoria: 'asc' }
+        orderBy: {nombre: "asc"}
       }),
       meta: { totalPaginas, paginaActual, porPagina }
     }

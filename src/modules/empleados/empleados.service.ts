@@ -9,8 +9,7 @@ import { PaginationDto } from 'src/common';
 export class EmpleadosService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
-  ) {}
+    private readonly prismaExceptionHandler: PrismaExceptionHandlerService) {}
 
   async create(createEmpleadoDto: CreateEmpleadoDto) {
     try {

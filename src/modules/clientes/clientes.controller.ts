@@ -8,26 +8,26 @@ import { PaginationDto } from 'src/common/dto/pagination.dto';
 export class ClientesController {
   constructor(private readonly clientesService: ClientesService) {}
 
-  @Post()
+  @Post('create')
   create(@Body() createClienteDto: CreateClienteDto) {
     return this.clientesService.create(createClienteDto);
   }
 
-  @Get()
+  @Get('findAll')
   findAll(@Query() paginationDto: PaginationDto) {
     return this.clientesService.findAll(paginationDto);
   }
-  @Get(':id')
+  @Get('findB/:id')
   findOne(@Param('id') id: string) {
     return this.clientesService.findOne(id);
   }
 
-  @Patch(':id')
+  @Patch('update/:id')
   update(@Param('id') id: string, @Body() updateClienteDto: UpdateClienteDto) {
     return this.clientesService.update(id, updateClienteDto);
   }
 
-  @Delete(':id')
+  @Delete('delete/:id')
   remove(@Param('id') id: string) {
     return this.clientesService.remove(id);
   }

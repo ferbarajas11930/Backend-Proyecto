@@ -16,15 +16,15 @@ export class CreateDetallePedidoDto {
 
   @IsUUID()
   @IsString()
-  sucursalId?: string;
+  sucursalId: string;
 
   @IsUUID()
   @IsString()
   @IsOptional()
-  productoId?: string;
+  productoId: string;
 
   @IsUUID()
   @IsString()
   @IsOptional()
-  pedidosId?: string;
+  pedidosId: string;
 }

@@ -3,6 +3,7 @@ import { CreateInfoBodegaDto } from './dto/create-info-bodega.dto';
 import { UpdateInfoBodegaDto } from './dto/update-info-bodega.dto';
 import { PrismaExceptionHandlerService } from 'src/common/prisma-exception-handler/prisma-exception-handler.service';
 import { PrismaService } from 'src/database/prisma.service';
+import { PaginationDto } from 'src/common';
 
 @Injectable()
 export class InfoBodegaService {
@@ -41,6 +42,26 @@ export class InfoBodegaService {
 
   }
 
+  async findAll(paginationDto: PaginationDto) {
+    const total = await this.prisma.infoBodega.count();
+    const paginaActual = paginationDto.page || 1;
+    const porPagina = paginationDto.limit || 10;
+
+    return {
+      data: await this.prisma.infoBodega.findMany({
+        skip: (paginaActual - 1) * porPagina,
+        take: porPagina,
+        orderBy: { nombre: "asc" },
+        where: { disponible: true },
+      }),
+      meta: {
+        total,
+        pagina: paginaActual,
+        registros: porPagina,
+        totalPaginas: Math.ceil(total / porPagina)
+      }
+    }
+  }
 
   async findOne(id: string) {
     try {

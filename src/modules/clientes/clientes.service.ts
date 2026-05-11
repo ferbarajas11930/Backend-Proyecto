@@ -8,7 +8,7 @@ import { PrismaService } from 'src/database/prisma.service';
 export class ClientesService {
 constructor( 
   private readonly prisma: PrismaService,
-  private readonly prismaExceptionHandler: PrismaExceptionHandlerService,) {}
+  private readonly prismaExceptionHandler: PrismaExceptionHandlerService) {}
 
 async  create(createClienteDto: CreateClienteDto) {
         try {

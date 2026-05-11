@@ -59,17 +59,25 @@ export class CajasService {
   }
 
   async update(id: string, updateCajaDto: UpdateCajaDto) {
-    const caja = await this.findOne(id);
-    return await this.prisma.cajas.update({
-      where: { id },
-      data: updateCajaDto,
-    });
+    try {
+      await this.findOne(id);
+      return await this.prisma.cajas.update({
+        where: { id },
+        data: updateCajaDto,
+      });
+    } catch(error){
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
+    }
   }
 
   async remove(id: string) {
-    const caja = await this.findOne(id);
-    return await this.prisma.cajas.delete({
-      where: { id },
-    });
+    try {
+      await this.findOne(id);
+      return await this.prisma.cajas.delete({ where: { id } });
+    } catch(error){
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error
+    }
   }
 }

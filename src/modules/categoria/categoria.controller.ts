@@ -15,7 +15,7 @@ export class CategoriaController {
 
   @Get('findAll')
   findAll(@Query() PaginationDto: PaginationDto) {
-    return this.categoriaService.findAll();
+    return this.categoriaService.findAll(PaginationDto);
   }
 
   @Get('findB/:id')

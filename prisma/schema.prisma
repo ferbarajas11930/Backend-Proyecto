@@ -99,6 +99,7 @@ model Producto {
   proveedorId      String
   inventarios      Inventario[] // Un producto puede estar en varios registros de inventario
   detalles         DetallePedido[]
+  disponible       Boolean         @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -111,6 +112,7 @@ model InfoBodega {
   dueno     String
   correo    String
   logo      String
+  disponible Boolean    @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -129,6 +131,7 @@ model Marca {
   id        String     @id @default(uuid())
   nombre    String     @unique
   productos Producto[]
+  disponible Boolean    @default(true)
 }
 
 model DetallePedido {

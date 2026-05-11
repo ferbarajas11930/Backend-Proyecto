@@ -33,7 +33,9 @@ export class InventarioService {
         skip: (paginaActual - 1) * porPagina,
         take: porPagina,
         where: { disponible: true }, // <-- Filtro Soft Delete
-        orderBy: { nombreCategoria: 'asc' }
+        orderBy: {
+          producto: { categoria: { nombre: 'asc' } }
+        }
       }),
       meta: { totalPaginas, paginaActual, porPagina }
     }
@@ -70,7 +72,7 @@ export class InventarioService {
     try {
       await this.findOne(id)
 
-      return this.prisma.marca.update({
+      return this.prisma.inventario.update({
         where: { id },
         data: { disponible: false }
       })

@@ -12,17 +12,17 @@ export class ProductoService {
   ) { }
   async create(createProductoDto: CreateProductoDto) {
     try {
-      const producto = await this.prisma.productos.create({
+      const productos = await this.prisma.producto.create({
         data: createProductoDto
       });
-      return producto;
+      return productos;
     } catch (error) {
       return this.prismaExceptionHandlerService.handleDBException(error);
     }
   }
 
   async findAll(paginationDto: PaginationDto) {
-    const totalPaginas = await this.prisma.productos.count({
+    const totalPaginas = await this.prisma.producto.count({
       where: { disponible: true }
     })
 
@@ -30,18 +30,18 @@ export class ProductoService {
     const porPagina = 10;
 
     return {
-      data: await this.prisma.productos.findMany({
+      data: await this.prisma.producto.findMany({
         skip: (paginaActual - 1) * porPagina,
         take: porPagina,
         where: { disponible: true }, // <-- Filtro Soft Delete
-        orderBy: { nombreCategoria: 'asc' }
+        orderBy: { nombre: 'asc' }
       }),
       meta: { totalPaginas, paginaActual, porPagina }
     }
   }
 
   async findOne(id: string) {
-    const producto = await this.prisma.productos.findFirst({
+    const producto = await this.prisma.producto.findFirst({
       where: { id, disponible: true }
     });
     if (!producto)
@@ -54,7 +54,7 @@ export class ProductoService {
 
   async update(id: string, updateProductoDto: UpdateProductoDto) {
     try {
-      return await this.prisma.productos.update({
+      return await this.prisma.producto.update({
         where: { id },
         data: updateProductoDto,
       })
@@ -65,7 +65,7 @@ export class ProductoService {
 
   async remove(id: string) {
     try {
-      await this.prisma.productos.delete({
+      await this.prisma.producto.update({
         where: { id },
         data: { disponible: false }
       });
