@@ -106,15 +106,15 @@ model Producto {
 }
 
 model InfoBodega {
-  id        String   @id @default(uuid())
-  nombre    String
-  telefono  String
-  dueno     String
-  correo    String
-  logo      String
-  disponible Boolean    @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String   @id @default(uuid())
+  nombre     String
+  telefono   String
+  dueno      String
+  correo     String
+  logo       String
+  disponible Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Categoria {
@@ -128,9 +128,9 @@ model Categoria {
 }
 
 model Marca {
-  id        String     @id @default(uuid())
-  nombre    String     @unique
-  productos Producto[]
+  id         String     @id @default(uuid())
+  nombre     String     @unique
+  productos  Producto[]
   disponible Boolean    @default(true)
 }
 
@@ -161,7 +161,8 @@ model Tickets {
   total        Float
   descuento    Float     @default(0)
   tarifaEnvio  Float     @default(0)
-  pedidos      Pedidos[]
+  pedidoId     String    @unique
+  pedido       Pedidos   @relation(fields: [pedidoId], references: [id])
   caja         Cajas?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -178,8 +179,7 @@ model Pedidos {
   estado       EstadoPedido    @default(PENDIENTE)
   disponible   Boolean         @default(true)
   detalles     DetallePedido[]
-  ticket       Tickets?        @relation(fields: [ticketsId], references: [id])
-  ticketsId    String?
+  ticket       Tickets?
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 }

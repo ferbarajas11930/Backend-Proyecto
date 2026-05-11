@@ -1,6 +1,4 @@
-import { IsDateString } from 'class-validator/types/decorator/string/IsDateString';
-import { IsUUID } from 'class-validator/types/decorator/string/IsUUID';
-import { IsString } from 'class-validator/types/decorator/typechecker/IsString';
+import { IsDateString, IsString, IsUUID } from 'class-validator';
 
 export class CreateEmpleadoDto {
   @IsString()

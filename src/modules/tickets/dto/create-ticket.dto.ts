@@ -1,8 +1,18 @@
-import { IsNumber, IsOptional, IsUUID } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator';
+import { FormaPago } from '@prisma/client';
 
 export class CreateTicketDto {
   @IsUUID()
-  pedidoId?: string;
+  @IsNotEmpty()
+  pedidoId: string; // Es mejor que sea obligatorio
+
+  @IsString()
+  @IsNotEmpty()
+  cliente: string; // Nuevo campo requerido por tu schema
+
+  @IsEnum(FormaPago)
+  @IsNotEmpty()
+  formaPago: FormaPago; // Nuevo campo requerido por tu schema (EFECTIVO, TARJETA, etc.)
 
   @IsOptional()
   @IsNumber()
@@ -11,5 +21,4 @@ export class CreateTicketDto {
   @IsOptional()
   @IsNumber()
   tarifaEnvio?: number;
-
 }
