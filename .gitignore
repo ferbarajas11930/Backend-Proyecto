@@ -5,25 +5,28 @@ node_modules/
 dist/
 dist-webpack/
 build/
+*.tsbuildinfo
 
 # Logs
 logs
 *.log
 npm-debug.log*
 
-# Variables de entorno (¡Súper importante para que no subas tu contraseña!)
+# Variables de entorno
 .env
 .env.test
 .env.production
+.env.local
 
-# Archivos del sistema operativo
+# Archivos del sistema operativo y editores
 .DS_Store
 Thumbs.db
+desktop.ini
+.vscode/
+.zed/
 
-# Bases de datos locales de Docker (Nuestras carpetas)
+# Bases de datos locales de Docker
 bd-limpia/
 db-fresca/
 postgres/
 postgres-data/
-node_modules/
-dist/
