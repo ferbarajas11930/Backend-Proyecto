@@ -49,18 +49,19 @@ export class PedidosService {
       }
     }
   }
+  
 
   async findOne(id: string) {
     const pedido = await this.prisma.pedidos.findUnique({
       where: {
-        id
-      },
+        id: id},
       include: {
         cliente: true,
         sucursal: true,
         detalles: { include: { inventario: true } },
         ticket: true,
       }
+
     });
     if (!pedido) {
       throw {

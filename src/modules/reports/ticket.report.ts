@@ -1,26 +1,31 @@
 
 import type { TDocumentDefinitions, Margins } from 'pdfmake/interfaces';
-import { Tickets } from '@prisma/client';
+import { Tickets} from '@prisma/client';
 
 interface TicketReportOptions {
   ticket: Tickets;
-  
+  //nombreSucursal: pedido.sucursales.nombre
+sucursal: {
+    nombre: string;
+  };
 }
+
+// Llamas a tu función pasándole el nombre que viene en la relación
 
 export const getTicketReport = (
   options: TicketReportOptions,
 ): TDocumentDefinitions => {
-  const { ticket } = options;
+  const { ticket,sucursal } = options;
 
   return {
     pageSize: { width: 226, height: 'auto' },
     pageMargins: [10, 10, 10, 10] as Margins,
     content: [
       {
-        text: 'TICKET DE PIZZERIA',
+        text: `${sucursal.nombre}`,
         bold: true,
         alignment: 'center' as const,
-        fontSize: 12,
+        fontSize: 14,
       },
       {
         text: `#${ticket.numeroTicket}`,
