@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseUUIDPipe } from '@nestjs/common';
 import { SucursalesService } from './sucursales.service';
-import { CreateSucursalesDto } from './dto/create-sucursale.dto';
+import { CreateSucursalDto } from './dto/create-sucursale.dto';
 import { UpdateSucursaleDto } from './dto/update-sucursale.dto';
 import { PaginationDto } from 'src/common';
 
@@ -9,8 +9,8 @@ export class SucursalesController {
   constructor(private readonly sucursalesService: SucursalesService) {}
 
   @Post('create')
-  create(@Body() createSucursaleDto: CreateSucursalesDto) {
-    return this.sucursalesService.create(createSucursaleDto);
+  create(@Body() createSucursalDto: CreateSucursalDto) {
+    return this.sucursalesService.create(createSucursalDto);
   }
 
   @Get('findAll')
@@ -24,8 +24,8 @@ export class SucursalesController {
   }
 
   @Patch('update/:id')
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() updateSucursaleDto: UpdateSucursaleDto) {
-    return this.sucursalesService.update(id, updateSucursaleDto);
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() updateSucursalDto: UpdateSucursaleDto) {
+    return this.sucursalesService.update(id, updateSucursalDto);
   }
 
   @Delete('delete/:id')

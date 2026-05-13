@@ -3,19 +3,20 @@ import { IsString } from "class-validator";
 export class CreateInfoBodegaDto {
 
     @IsString()
-    nombre: string;
+    
+    nombre!: string;
 
     @IsString()
-    telefono: string;
+    telefono!: string;
 
     @IsString()
-    dueno: string;
+    dueno!: string;
 
     @IsString()
-    correo: string;
+    correo!: string;
 
     @IsString()
-    logo: string;
+    logo!: string;
 
 
 }

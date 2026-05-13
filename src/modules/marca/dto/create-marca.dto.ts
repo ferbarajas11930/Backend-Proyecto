@@ -1,6 +1,8 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { IsString } from "class-validator";
 
 export class CreateMarcaDto {
-    @IsString()
-    nombre: string;
+  @ApiProperty({ example: 'Bayer' })
+  @IsString()
+  nombre!: string;
 }

@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrinterService } from '../printer/printer.service';
 import { PrismaService } from 'src/database/prisma.service';
 import { PrismaExceptionHandlerService } from 'src/common';
-import { getTicketReport } from '../reports/ticket.report'; 
+import { getTicketReport } from '../reports/ticket.report';
 import { getHelloWorldReport } from '../reports/hellow-world.report';
 
 @Injectable()
@@ -32,7 +32,7 @@ export class TicketsReportService {
       });
 
       if (!ticket) {
-        throw new Error(`Ticket with ticketID ${ticketID} not found`);
+        throw new NotFoundException(`Ticket with ticketID ${ticketID} not found`);
       }
 
       const docDefinition = getTicketReport({ ticket });

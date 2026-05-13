@@ -1,13 +1,19 @@
-import { IsBoolean, IsOptional, IsString } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateCategoriaDto {
-  @IsString()  
+  @ApiProperty({ example: 'Fertilizantes', examples: ['Fertilizantes', 'Pesticidas', 'Semillas'] })
+  @IsString()
+  @IsNotEmpty()
   nombre!: string;
 
+  @ApiProperty({ example: 'Productos para nutrición vegetal', examples: ['Productos para nutrición vegetal', 'Productos para control de plagas'] })
   @IsString()
+  @IsNotEmpty()
   descripcion!: string;
 
-  @IsOptional()
+  @ApiProperty({ default: true })
   @IsBoolean()
-  disponible!: boolean;
+  @IsOptional()
+  disponible?: boolean;
 }

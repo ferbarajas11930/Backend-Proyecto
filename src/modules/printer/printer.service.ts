@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { BufferOptions, TDocumentDefinitions } from 'pdfmake/interfaces';
-const PdfPrinter = require('pdfmake/js/printer').default;
-
+const PdfPrinter = require('pdfmake');
 
 const fonts = {
   Roboto: {
@@ -14,12 +13,18 @@ const fonts = {
 
 @Injectable()
 export class PrinterService {
-  private printer = new PdfPrinter(fonts);
+  private printer;
 
-  creatPdf(
+  constructor() {
+    this.printer = PdfPrinter;
+    this.printer.setFonts(fonts);
+  }
+
+  async creatPdf(
     docDefinition: TDocumentDefinitions,
     options: BufferOptions = {},
-  ): PDFKit.PDFDocument {
-    return this.printer.createPdfKitDocument(docDefinition, options);
+  ): Promise<PDFKit.PDFDocument> {
+    const doc = this.printer.createPdf(docDefinition, options);
+    return await doc.getStream();
   }
 }

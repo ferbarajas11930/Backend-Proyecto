@@ -2,7 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { UpdateSucursaleDto } from './dto/update-sucursale.dto';
 import { PaginationDto, PrismaExceptionHandlerService } from 'src/common';
 import { PrismaService } from 'src/database/prisma.service';
-import { CreateSucursalesDto } from './dto/create-sucursale.dto';
+import { CreateSucursalDto } from './dto/create-sucursale.dto';
 
 @Injectable()
 export class SucursalesService {
@@ -10,10 +10,10 @@ export class SucursalesService {
     private readonly prisma: PrismaService,
     private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
   ) {}
-  async create(createSucursaleDto: CreateSucursalesDto) {
+  async create(createSucursalDto: CreateSucursalDto) {
     try {
       return await this.prisma.sucursales.create({
-        data: createSucursaleDto,
+        data: createSucursalDto,
       })
     } catch (error) {
       this.prismaExceptionHandler.handleDBException(error);

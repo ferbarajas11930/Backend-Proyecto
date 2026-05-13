@@ -13,17 +13,23 @@ export class PedidosService {
   ) { }
   async create(createPedidoDto: CreatePedidoDto) {
     try {
-     return await this.prisma.pedidos.create({
-      data: createPedidoDto
-    }) 
+      const { detalles, ...pedidoData } = createPedidoDto;
+      return await this.prisma.pedidos.create({
+        data: {
+          ...pedidoData,
+          detalles: {
+            create: detalles
+          }
+        }
+      });
     } catch (error) {
       this.prismaExceptionHandler.handleDBException(error);
-      throw error
+      throw error;
     }
   }
 
   async findAll(paginationDto: PaginationDto) {
-    const total = await this.prisma.pedidos.count();
+    const total = await this.prisma.pedidos.count({ where: { disponible: true } });
     const paginaActual = paginationDto.page || 1;
     const porPagina = paginationDto.limit || 10;
 
@@ -67,15 +73,22 @@ export class PedidosService {
 
   async update(id: string, updatePedidoDto: UpdatePedidoDto) {
     try {
+      const { detalles, ...pedidoData } = updatePedidoDto;
       return await this.prisma.pedidos.update({
-        where: {
-          id
-        },
-        data: updatePedidoDto
-      })
+        where: { id },
+        data: {
+          ...pedidoData,
+          ...(detalles && {
+            detalles: {
+              deleteMany: {},
+              create: detalles
+            }
+          })
+        }
+      });
     } catch (error) {
       this.prismaExceptionHandler.handleDBException(error);
-      throw error
+      throw error;
     }
   }
 

@@ -4,6 +4,7 @@ import { Tickets } from '@prisma/client';
 
 interface TicketReportOptions {
   ticket: Tickets;
+  
 }
 
 export const getTicketReport = (

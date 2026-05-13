@@ -1,13 +1,15 @@
-import { Body, Controller, Get, Param, Post, Res } from '@nestjs/common';
+import { Controller, Get, HttpStatus, Param, ParseUUIDPipe, Post, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { TicketsReportService } from './tickets-report.service';
-import { get } from 'http';
+import { ApiTags, ApiResponse } from '@nestjs/swagger';
 
+@ApiTags('tickets-report')
 @Controller('tickets-report')
 export class TicketsReportController {
-  constructor(private readonly ticketsReportService: TicketsReportService) {}
+  constructor(private readonly ticketsReportService: TicketsReportService) { }
 
   @Get('/helloworld')
+  @ApiResponse({ status: HttpStatus.OK, description: 'Ticket Report Generated' })
   async getHelloWorldReport(@Res() response: Response) {
     const pdfDoc = await this.ticketsReportService.helloweorld();
     response.setHeader('Content-Type', 'application/pdf');
@@ -16,10 +18,11 @@ export class TicketsReportController {
     pdfDoc.end();
   }
 
-  @Post(':ticketID')
+  @Get(':ticketID')
+  @ApiResponse({ status: HttpStatus.OK, description: 'Ticket Report Generated' })
   async getTicketReport(
     @Res() response: Response,
-    @Param('ticketID') ticketID: string,
+    @Param('ticketID', ParseUUIDPipe) ticketID: string,
   ) {
     const pdfDoc = await this.ticketsReportService.ticketReport(ticketID);
     response.setHeader('Content-Type', 'application/pdf');
