@@ -2,10 +2,15 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsUUID, Min } from 'class-validator';
 
 export class CreateDetallePedidoDto {
-  @ApiProperty({ description: 'ID del registro de inventario' })
+  @ApiProperty({ description: 'ID del producto' })
   @IsUUID()
   @IsNotEmpty()
-  inventarioId!: string;
+  productoId!: string; // <-- AHORA ES OBLIGATORIO
+
+  @ApiProperty({ description: 'ID del pedido al que pertenece' })
+  @IsUUID()
+  @IsOptional()
+  pedidosId?: string; // Opcional porque se crea anidado desde el Pedido
 
   @ApiProperty({ example: 5, description: 'Cantidad de productos' })
   @IsInt()
@@ -15,15 +20,6 @@ export class CreateDetallePedidoDto {
   @ApiProperty({ example: 850.50, description: 'Precio unitario' })
   @IsNumber()
   @Min(0)
-  precioUnitario!: number;
-
-  @ApiProperty({ description: 'ID de la sucursal' })
-  @IsUUID()
-  @IsNotEmpty()
-  sucursalId!: string;
-
-  @ApiProperty({ description: 'ID del producto' })
-  @IsUUID()
   @IsOptional()
-  productoId?: string;
+  precioUnitario?: number;
 }

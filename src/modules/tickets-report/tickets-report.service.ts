@@ -24,36 +24,38 @@ export class TicketsReportService {
       throw error;
     }
   }
-// modules/tickets-report/tickets-report.service.ts
 
-async ticketReport(ticketID: string) {
-  try {
-    const ticket = await this.prisma.tickets.findUnique({
-      where: { id: ticketID },
-      include: {
-        pedido: {
-          include: {
-            sucursal: true, // Esto es lo que permite acceder a .pedido.sucursal
+  async ticketReport(ticketID: string) {
+    try {
+      const ticket = await this.prisma.tickets.findUnique({
+        where: { id: ticketID },
+        include: {
+          pedido: {
+            include: {
+              sucursal: true,
+              cliente: true, 
+              detalles: {
+                include: {
+                   producto: true,
+                },
+              },
+            },
           },
         },
-      },
-    });
+      });
 
-    if (!ticket) {
-      throw new NotFoundException(`Ticket con ID ${ticketID} no encontrado`);
+      if (!ticket) {
+        throw new NotFoundException(`Ticket con ID ${ticketID} no encontrado`);
+      }
+
+      // Le pasamos toda la "super entidad" al reporte
+      const docDefinition = getTicketReport({ ticket });
+
+      const doc = this.printerService.creatPdf(docDefinition);
+      return doc;
+    } catch (error) {
+      this.prismaExceptionHandler.handleDBException(error);
+      throw error;
     }
-
-    // Usamos una aserción de tipo (as any) o un tipo extendido si el error persiste
-    const docDefinition = getTicketReport({ 
-      ticket: ticket as any, 
-      sucursal: (ticket as any).pedido.sucursal 
-    });
-
-    const doc = this.printerService.creatPdf(docDefinition);
-    return doc;
-  } catch (error) {
-    this.prismaExceptionHandler.handleDBException(error);
-    throw error;
   }
-}
 }

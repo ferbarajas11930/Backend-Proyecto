@@ -49,11 +49,11 @@ export class TicketsService {
       const descuento = createTicketDto.descuento || 0;
       const envio = createTicketDto.tarifaEnvio || 0;
       const total = subtotal + iva + envio - descuento;
+      
       // 6. Crear el registro final en la base de datos
       return await this.prisma.tickets.create({
         data: {
           pedidoId: createTicketDto.pedidoId,
-          cliente: createTicketDto.cliente,
           formaPago: createTicketDto.formaPago,
           subtotal,
           iva,

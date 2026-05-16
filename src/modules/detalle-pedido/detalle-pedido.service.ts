@@ -9,26 +9,32 @@ export class DetallePedidoService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly prismaExceptionHandler: PrismaExceptionHandlerService,
-  ) { }
-
+  ) {}
+  
   async create(createDetallePedidoDto: CreateDetallePedidoDto) {
     try {
       const productos = await this.prisma.producto.findUnique({
-        where: { id: createDetallePedidoDto.productoId }
-      })
+        where: { id: createDetallePedidoDto.productoId },
+      });
       if (!productos) {
-        throw new NotFoundException(`El producto con ID ${createDetallePedidoDto.productoId} no existe`);
+        throw new NotFoundException(
+          `El producto con ID ${createDetallePedidoDto.productoId} no existe`,
+        );
       }
 
       return await this.prisma.detallePedido.create({
         data: {
-          ...createDetallePedidoDto,
-          precioUnitario: productos.precio
+          productoId: createDetallePedidoDto.productoId,
+          cantidad: createDetallePedidoDto.cantidad,
+          precioUnitario:
+            createDetallePedidoDto.precioUnitario ?? productos.precio,
+          pedidosId: createDetallePedidoDto.pedidosId!, // Validado en runtime
         },
         include: {
-          producto: true, pedidos: true
-        }
-      })
+          producto: true,
+          pedidos: true,
+        },
+      });
     } catch (error) {
       this.prismaExceptionHandler.handleDBException(error);
       throw error;
@@ -44,21 +50,21 @@ export class DetallePedidoService {
       data: await this.prisma.detallePedido.findMany({
         skip: (paginaActual - 1) * porPagina,
         take: porPagina,
-        include: { pedidos: true, producto: true }
-      })
-    }
+        include: { pedidos: true, producto: true },
+      }),
+    };
   }
 
   async findOne(id: string) {
     const detalle = await this.prisma.detallePedido.findUnique({
       where: { id },
-      include: { pedidos: true, producto: true }
+      include: { pedidos: true, producto: true },
     });
     if (!detalle) {
       throw {
         statusCode: HttpStatus.NOT_FOUND,
         message: `Detalle de pedido con el id ${id} no fue encontrado`,
-      }
+      };
     }
     return detalle;
   }
