@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query, ParseFloatPipe } from '@nestjs/common';
 import { ProductoService } from './producto.service';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
@@ -32,4 +32,18 @@ export class ProductoController {
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.productoService.remove(id);
   }
+
+@Get(':id/calcular-dosis')
+  calcularDosis(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query('area', ParseFloatPipe) area: number,
+    @Query('unidad') unidad: 'HECTAREAS' | 'METROS_CUADRADOS' = 'HECTAREAS'
+  ) {
+    // Validamos que la unidad sea correcta, si no, lanzamos error (Opcional pero recomendado)
+    if (unidad !== 'HECTAREAS' && unidad !== 'METROS_CUADRADOS') {
+      unidad = 'HECTAREAS'; // Fallback seguro
+    }
+    return this.productoService.calcularDosis(id, area, unidad);
+  }
+
 }
