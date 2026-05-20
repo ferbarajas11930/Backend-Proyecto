@@ -7,5 +7,5 @@ export class UserPaginationDto extends StatusPaginationDto<UserRole> {
   @IsEnum(roleUserList, {
     message: `Valid roles are: ${roleUserList.join(', ')}`,
   })
-  role: UserRole;
+  role!: UserRole;
 }

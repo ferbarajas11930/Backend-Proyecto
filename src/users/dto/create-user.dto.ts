@@ -5,7 +5,7 @@ import { roleUserList } from '../enum/user.enum';
 export class CreateUserDto {
   @IsString()
   @MinLength(3)
-  name: string;
+  name!: string;
 
   @IsEnum(roleUserList, {
     message: `Possible role values are ${roleUserList}`,
@@ -15,9 +15,9 @@ export class CreateUserDto {
 
   @IsString()
   @MinLength(3)
-  username: string;
+  username!: string;
 
   @IsString()
   @MinLength(6)
-  password: string;
+  password!: string;
 }

@@ -56,9 +56,9 @@ export class UsersService {
     }
   }
 
-  remove(id: string) {
+  async remove(id: string) {
     try {
-      return this.prisma.user.update({
+      return await this.prisma.user.update({
         where: { id },
         data: { available: false },
       });
